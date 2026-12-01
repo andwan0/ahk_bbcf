@@ -52,6 +52,12 @@ Ground versions are used for moves marked `Air OK`. Air-only Specials are includ
 | `NumpadSub` | Lancelot Exceed Accel during Overdrive |
 | `Numpad0` | Artorius Astral Heat `236236C` |
 
+## Finisher Key Convention
+
+The intended shared finisher slots are `NumpadSub` for Exceed Accel and `Numpad0` for Astral Heat. Keep these reserved consistently as more character files are added. Exceed Accel is performed during Overdrive; Astral Heat has its own match conditions.
+
+Distortion Drives are meter-spending super moves, not Street Fighter-style EX versions of Special Moves. Es currently uses `NumpadAdd`, `NumpadMult`, and `NumpadDiv` for Palamedes, Galahad, and Percival. Whether those three keys should be a universal Distortion Drive layout for every character remains unconfirmed; treat them as Es's current assignments until more character scripts are tested.
+
 ## Current Coverage
 
 - Ground Specials: Breunor, Griflet, Erec, Gawain, Mordred, Bors
