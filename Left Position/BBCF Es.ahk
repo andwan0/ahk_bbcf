@@ -9,27 +9,24 @@ SetWorkingDir %A_ScriptDir%
 SetKeyDelay, 50, 50
 
 HotkeyText := "Es - Left Position`n"
-. "Numpad9 ~ Breunor [236A]`n"
-. "Numpad8 ~ Griflet [623C] (ground version)`n"
-. "Numpad7 ~ Erec [214A]`n"
-. "Numpad6 ~ Gawain [214B] (hold B for charged version)`n"
-. "Numpad5 ~ Mordred [214C]`n"
-. "Numpad4 ~ Mordred follow-up [214C] (after Mordred)`n"
-. "Numpad3 ~ Bors [214D]`n"
+. "Numpad1 ~ Breunor [236A]`n"
 . "Numpad2 ~ Air Breunor [j.236A]`n"
-. "Numpad1 ~ Tristan [j.2B] first strike`n"
-. "NumpadDot ~ Tristan follow-up [j.2B] (press up to twice after first strike)`n"
-. "NumpadAdd ~ Palamedes [632146A] (ground version)`n"
-. "NumpadMult ~ Galahad [632146C]`n"
-. "NumpadDiv ~ Percival [632146D]`n"
-. "NumpadSub ~ Exceed Accel [A+B+C+D] (during Overdrive)`n"
+. "Numpad3 ~ Griflet [623C] (ground version)`n"
+. "Numpad4 ~ Erec [214A]`n"
+. "Numpad5 ~ Gawain [214B] (hold B for charged version)`n"
+. "Numpad6 ~ Mordred [214C] (repeat Numpad6 for rekka follow-up)`n"
+. "Numpad7 ~ Bors [214D]`n"
+. "Numpad8 ~ Tristan [j.2B] first strike`n"
+. "Numpad9 ~ Tristan follow-up [j.2B] (press up to twice after first strike)`n"
+. "NumpadEnter ~ Palamedes [632146A] (ground version)`n"
+. "NumpadAdd ~ Galahad [632146C]`n"
+. "NumpadSub ~ Percival [632146D]`n"
 . "Numpad0 ~ Artorius [236236C] (Astral conditions required)`n"
+. "NumpadDot ~ Exceed Accel [A+B+C+D] (during Overdrive)`n"
 
 HotkeyFile := A_ScriptDir . "\hotkeys_list.txt"
 FileDelete, %HotkeyFile%
 FileAppend, %HotkeyText%, %HotkeyFile%
-
-Return
 
 ;=======================================================================================
 ;SPECIALS
@@ -37,7 +34,7 @@ Return
 
 ; Type: Shooter "Breunor" - 236A
 ; First listed button version. 236B is an alternate not bound here.
-Numpad9::
+Numpad1::
 Send {Down down}
 Send {Right down}
 Send {Down up}U{Right up}
@@ -45,14 +42,14 @@ return
 
 ; Type: Slasher "Griflet" - 623C (Air OK)
 ; Air OK is not duplicated; this hotkey uses the ground version.
-Numpad8::
+Numpad3::
 Send {Right}
 Send {Down down}
 Send {Right down}O{Down up}{Right up}
 return
 
 ; Type: Assaulter "Erec" - 214A
-Numpad7::
+Numpad4::
 Send {Down down}
 Send {Left down}
 Send {Down up}U{Left up}
@@ -60,28 +57,21 @@ return
 
 ; Type: Slasher "Gawain" - 214B (Hold OK)
 ; This sends the normal B version; hold I manually for the charged version.
-Numpad6::
+Numpad5::
 Send {Down down}
 Send {Left down}
 Send {Down up}I{Left up}
 return
 
 ; Type: Slasher "Mordred" - 214C
-Numpad5::
-Send {Down down}
-Send {Left down}
-Send {Down up}O{Left up}
-return
-
-; Type: Slasher "Mordred" follow-up - input 214C again
-Numpad4::
+Numpad6::
 Send {Down down}
 Send {Left down}
 Send {Down up}O{Left up}
 return
 
 ; Type: Enchanter "Bors" - 214D
-Numpad3::
+Numpad7::
 Send {Down down}
 Send {Left down}
 Send {Down up}J{Left up}
@@ -97,13 +87,14 @@ Send {Down up}U{Right up}
 return
 
 ; Type: Assaulter "Tristan" - j.2B first hit
-Numpad1::
+Numpad8::
 Send {Up}
 Send {Down down}I{Down up}
 return
 
 ; Tristan follow-up input: press after the first hit, up to two times.
-NumpadDot::
+Numpad9::
+; Numpad9 performs the additional sequence input, up to twice.
 Send {Down down}I{Down up}
 return
 
@@ -113,7 +104,7 @@ return
 
 ; Type: Shooter "Palamedes" - 632146A (Air OK)
 ; Ground version only. The first listed A/B button version is A.
-NumpadAdd::
+NumpadEnter::
 Send {Right down}
 Send {Down down}
 Send {Right up}
@@ -124,7 +115,7 @@ Send {Left up}U{Right up}
 return
 
 ; Type: Slasher "Galahad" - 632146C
-NumpadMult::
+NumpadAdd::
 Send {Right down}
 Send {Down down}
 Send {Right up}
@@ -135,7 +126,7 @@ Send {Left up}O{Right up}
 return
 
 ; Type: Enchanter "Percival" - 632146D
-NumpadDiv::
+NumpadSub::
 Send {Right down}
 Send {Down down}
 Send {Right up}
@@ -150,7 +141,7 @@ return
 ;=======================================================================================
 
 ; Type: Braver "Lancelot" - A+B+C+D during Overdrive
-NumpadSub::
+Numpad0::
 SetKeyDelay, 0
 Send {U down}{I down}{O down}{J down}
 Sleep, 50
@@ -164,7 +155,7 @@ return
 
 ; Type: Exterminator "Artorius" - 236236C
 ; Requires Astral Heat conditions to be met.
-Numpad0::
+NumpadDot::
 Send {Down down}
 Send {Right down}
 Send {Down up}
