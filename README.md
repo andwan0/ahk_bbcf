@@ -20,7 +20,7 @@ For Player 1, BBCF uses the arrow keys for keyboard movement even though the in-
 
 ## Es
 
-The first character script is [Es, left position](Left%20Position/BBCF%20Es.ahk). It covers Specials, Distortion Drives, Exceed Accel, and Astral Heat from [Dustloop's Es page](https://www.dustloop.com/w/BBCF/Es).
+The first character script is [Es, left position](Left%20Position/BBCF%20Es.ahk). It covers Specials, Distortion Drives, and Astral Heat from [Dustloop's Es page](https://www.dustloop.com/w/BBCF/Es).
 
 It intentionally excludes Normal Moves, Drive Moves, Universal Mechanics, Forward Air Dash, and colors.
 
@@ -50,14 +50,13 @@ Ground versions are used for moves marked `Air OK`. Air-only Specials are includ
 | `NumpadEnter` | Palamedes, ground `632146A` |
 | `NumpadAdd` | Galahad `632146C` |
 | `NumpadSub` | Percival `632146D` |
-| `Numpad0` | Lancelot Exceed Accel during Overdrive |
 | `NumpadDot` | Artorius Astral Heat `236236C` |
 
 ## Finisher Key Convention
 
 Es's Specials follow Dustloop's listed order: ground Breunor, air Breunor, Griflet, Erec, Gawain, Mordred, Bors, then Tristan. They use `Numpad1` through `Numpad8`; `Numpad9` triggers Tristan's additional air `j.2B` input. Mordred's rekka follow-up is performed by pressing its `Numpad6` hotkey again; it does not need a separate binding.
 
-The intended shared finisher slots are `Numpad0` for Exceed Accel and `NumpadDot` for Astral Heat. Keep these reserved consistently as more character files are added. Exceed Accel is performed during Overdrive; Astral Heat has its own match conditions.
+The intended shared finisher slots are `Numpad0` and `NumpadDot`. Character-specific finishers use these keys; universal Exceed Accel and Astral Heat conditions must still be met in-game. In this initial Es file, the character-specific Astral Heat Artorius uses `NumpadDot`. Exceed Accel is not scripted because `A+B+C+D` is universal and is performed during Overdrive.
 
 Distortion Drives are meter-spending super moves, not Street Fighter-style EX versions of Special Moves. Es uses the numpad symbol cluster: `NumpadEnter`, `NumpadAdd`, and `NumpadSub` for Palamedes, Galahad, and Percival. Use the same symbol cluster for other characters' Distortion Drives, assigning the symbols in each character's move-list order; test character-specific assignments in-game.
 
@@ -66,7 +65,6 @@ Distortion Drives are meter-spending super moves, not Street Fighter-style EX ve
 - Ground Specials: Breunor, Griflet, Erec, Gawain, Mordred, Bors
 - Air Specials: Breunor, Tristan
 - Distortion Drives: Palamedes, Galahad, Percival
-- Exceed Accel: Lancelot
 - Astral Heat: Artorius
 
 No right-position script or master launcher exists yet. The initial script should be tested in-game before expanding to another character or mirroring it.

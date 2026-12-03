@@ -21,8 +21,7 @@ HotkeyText := "Es - Left Position`n"
 . "NumpadEnter ~ Palamedes [632146A] (ground version)`n"
 . "NumpadAdd ~ Galahad [632146C]`n"
 . "NumpadSub ~ Percival [632146D]`n"
-. "Numpad0 ~ Artorius [236236C] (Astral conditions required)`n"
-. "NumpadDot ~ Exceed Accel [A+B+C+D] (during Overdrive)`n"
+. "NumpadDot ~ Artorius [236236C] (Astral conditions required)`n"
 
 HotkeyFile := A_ScriptDir . "\hotkeys_list.txt"
 FileDelete, %HotkeyFile%
@@ -134,19 +133,6 @@ Send {Left down}
 Send {Down up}
 Send {Right down}
 Send {Left up}J{Right up}
-return
-
-;=======================================================================================
-;EXCEED ACCEL
-;=======================================================================================
-
-; Type: Braver "Lancelot" - A+B+C+D during Overdrive
-Numpad0::
-SetKeyDelay, 0
-Send {U down}{I down}{O down}{J down}
-Sleep, 50
-Send {U up}{I up}{O up}{J up}
-SetKeyDelay, 50, 50
 return
 
 ;=======================================================================================
